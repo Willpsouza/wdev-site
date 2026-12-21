@@ -1,0 +1,928 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  /* Geometria unificada (restyle): cards 16px, botões/inputs 12px,
+     detalhes 8px. Espaçamentos continuam no grid de 8px do Tailwind. */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+}
+
+:root {
+  --radius: 1rem;
+
+  /* ==========================================================================
+     W.DEV DESIGN TOKENS — RESTYLE "DARK SAAS PREMIUM"
+     Paleta profunda azul-petróleo com acento sky/cyan e apoio índigo.
+     Superfícies em duas elevações; bordas em slate translúcido; brilho
+     sempre contido (0.08–0.16). Nada de neon, gamer ou saturação.
+     ========================================================================== */
+  --background: #0b1120;
+  --foreground: #f8fafc;
+  --card: #111827;
+  --card-foreground: #f8fafc;
+  --popover: #111827;
+  --popover-foreground: #f8fafc;
+  --primary: #0ea5e9;
+  --primary-foreground: #06131f;
+  --secondary: #1e293b;
+  --secondary-foreground: #f8fafc;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #1e293b;
+  --accent-foreground: #f8fafc;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: rgba(148, 163, 184, 0.1);
+  --input: rgba(148, 163, 184, 0.14);
+  --ring: #0ea5e9;
+  --chart-1: #0ea5e9;
+  --chart-2: #22d3ee;
+  --chart-3: #6366f1;
+  --chart-4: #94a3b8;
+  --chart-5: #7dd3fc;
+  --sidebar: #111827;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #0ea5e9;
+  --sidebar-primary-foreground: #06131f;
+  --sidebar-accent: #1e293b;
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: rgba(148, 163, 184, 0.1);
+  --sidebar-ring: #0ea5e9;
+
+  /* Superfícies nomeadas usadas pelas classes bg-surface / bg-surface-raised. */
+  --surface: #111827;
+  --surface-raised: #1e293b;
+}
+
+/* Tema único: o site é 100% dark. O bloco .dark replica os tokens para
+   qualquer componente shadcn que consulte a variante. */
+.dark {
+  --background: #0b1120;
+  --foreground: #f8fafc;
+  --card: #111827;
+  --card-foreground: #f8fafc;
+  --popover: #111827;
+  --popover-foreground: #f8fafc;
+  --primary: #0ea5e9;
+  --primary-foreground: #06131f;
+  --secondary: #1e293b;
+  --secondary-foreground: #f8fafc;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #1e293b;
+  --accent-foreground: #f8fafc;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: rgba(148, 163, 184, 0.1);
+  --input: rgba(148, 163, 184, 0.14);
+  --ring: #0ea5e9;
+  --chart-1: #0ea5e9;
+  --chart-2: #22d3ee;
+  --chart-3: #6366f1;
+  --chart-4: #94a3b8;
+  --chart-5: #7dd3fc;
+  --sidebar: #111827;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #0ea5e9;
+  --sidebar-primary-foreground: #06131f;
+  --sidebar-accent: #1e293b;
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: rgba(148, 163, 184, 0.1);
+  --sidebar-ring: #0ea5e9;
+  --surface: #111827;
+  --surface-raised: #1e293b;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* Base do sistema visual. O site é 100% dark: o body carrega a cor sólida
+     de fundo (as raízes das páginas ficam transparentes para revelar as
+     camadas de luz abaixo). `position: relative` ancora a grade de linhas
+     (.wdev-page-grid) e o ruído (.wdev-hero-noise) à página inteira. */
+  html {
+    color-scheme: dark;
+  }
+  body {
+    position: relative;
+  }
+  /* Foco por teclado sempre visível (acento da marca). Elementos com
+     `outline-none` próprio (ex.: botões shadcn com ring) não são afetados. */
+  :focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+  }
+
+  /* Tipografia do restyle: Plus Jakarta Sans nos títulos (display, com
+     tracking negativo e escala fluida via clamp) e Inter no corpo (via
+     --font-sans do Tailwind). Headings com utilities de tamanho/texto
+     próprios continuam intocados — estas regras são a base. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui,
+      sans-serif;
+  }
+  h1 {
+    letter-spacing: -0.03em;
+    font-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.4rem);
+  }
+  h2 {
+    letter-spacing: -0.02em;
+    font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.25rem);
+  }
+  h3,
+  h4 {
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ==========================================================================
+   W.DEV VISUAL SYSTEM — RESTYLE
+   Uma única linguagem visual: DARK + SKY/INDIGO + DEPTH + PRECISION.
+   Herda a arquitetura de camadas da 13.8 e troca a identidade cromática
+   para o sistema "SaaS premium" (azul profundo + sky/cyan + índigo).
+   Todos os efeitos pertencem ao mesmo sistema de iluminação — nada de
+   efeitos soltos. Só transform/opacity/CSS variables/rAF; sem bibliotecas.
+
+   ARQUITETURA DE CAMADAS (ordem de pintura, de trás para frente):
+     1. body                     base sólida #0B1120
+     2. .wdev-ambient (fixed)    AURORA: dois orbes desfocados (z-0, parallax)
+     3. .wdev-page-grid (abs)    grade de linhas + ruído do hero (z-0, mask)
+     4. .wdev-cursor-glow        spotlight do cursor com inércia (z-0)
+     5. raízes das páginas       conteúdo (relative z-10)
+     6. .wdev-overlay (fixed)    vinheta + grain cinematográfico (z-40)
+     7. header/float/portais     z-40/z-50 (acima de tudo)
+
+   O spotlight vive ATRÁS do conteúdo: o cursor influencia a iluminação do
+   ambiente (fundo, grade) sem nunca velar texto. Touch não acende efeitos
+   de mouse (o engine filtra pointerType); prefers-reduced-motion desliga
+   todo o movimento.
+   ========================================================================== */
+
+/* --- CAMADA 2: AURORA MESH BACKGROUND -------------------------------------
+   Dois orbes de luz desfocados (sky e índigo, filter: blur(120px),
+   opacidade ~0.15) flutuando lentamente sobre o fundo profundo — substitui
+   o fundo chapado. Os wrappers .wdev-ambient-light preservam o parallax de
+   mouse (--mx/--my); a animação de flutuação vive no orbe interno (só
+   transform). Individualmente discretos; juntos dão profundidade e impedem
+   o fundo uniforme. Em mobile a opacidade cai; com reduced-motion ficam
+   estáticos (a luz ambiente permanece, o movimento não). */
+.wdev-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.wdev-ambient-base {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.024) 0%,
+    rgba(255, 255, 255, 0) 36%
+  );
+}
+/* Wrappers de parallax (o engine escreve --mx/--my; cada plano numa
+   velocidade — §9 do sistema). */
+.wdev-ambient-light {
+  position: absolute;
+  inset: -48px;
+  will-change: transform;
+  transform: translate3d(
+    calc(var(--mx, 0) * -7px),
+    calc(var(--my, 0) * -5px),
+    0
+  );
+}
+/* Plano B move NO sentido do cursor (contra o plano A) = plano distante. */
+.wdev-ambient-light--b {
+  transform: translate3d(
+    calc(var(--mx, 0) * 4px),
+    calc(var(--my, 0) * 3px),
+    0
+  );
+}
+.wdev-aurora-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(120px);
+  will-change: transform;
+}
+.wdev-aurora-orb--a {
+  top: -24%;
+  left: -14%;
+  width: clamp(28rem, 58vw, 46rem);
+  height: clamp(28rem, 58vw, 46rem);
+  background: radial-gradient(
+    circle,
+    rgba(14, 165, 233, 0.9) 0%,
+    rgba(14, 165, 233, 0.28) 45%,
+    transparent 72%
+  );
+  opacity: 0.16;
+}
+.wdev-aurora-orb--b {
+  bottom: -20%;
+  right: -12%;
+  width: clamp(24rem, 50vw, 40rem);
+  height: clamp(24rem, 50vw, 40rem);
+  background: radial-gradient(
+    circle,
+    rgba(99, 102, 241, 0.85) 0%,
+    rgba(99, 102, 241, 0.26) 45%,
+    transparent 72%
+  );
+  opacity: 0.15;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wdev-aurora-orb--a {
+    animation: wdev-aurora-a 26s ease-in-out infinite;
+  }
+  .wdev-aurora-orb--b {
+    animation: wdev-aurora-b 34s ease-in-out infinite;
+  }
+}
+@keyframes wdev-aurora-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, -4%, 0) scale(1.06);
+  }
+}
+@keyframes wdev-aurora-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-4%, 5%, 0) scale(1.05);
+  }
+}
+@media (max-width: 640px) {
+  .wdev-aurora-orb--a {
+    opacity: 0.13;
+  }
+  .wdev-aurora-orb--b {
+    opacity: 0.12;
+  }
+}
+
+/* --- CAMADA 3: grade global de linhas + ruído do hero ----------------------
+   Linhas finas de 1px (rgba(255,255,255,0.035)) ancoradas à página: presença
+   máxima no Hero e desaparecimento gradual (~1500px) via mask-image. O
+   spotlight (atrás do conteúdo) ilumina a grade ao passar. O ruído SVG
+   acompanha a mesma máscara: textura perceptível só no topo da página,
+   onde a composição pede matéria. */
+.wdev-page-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+      rgba(255, 255, 255, var(--wdev-grid-line, 0.035)) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, var(--wdev-grid-line, 0.035)) 1px,
+      transparent 1px
+    );
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(
+    1500px 1000px at 50% 0px,
+    black 0%,
+    rgba(0, 0, 0, 0.5) 48%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    1500px 1000px at 50% 0px,
+    black 0%,
+    rgba(0, 0, 0, 0.5) 48%,
+    transparent 78%
+  );
+}
+/* Ruído SVG inline do Hero (restyle §3.2): mesma família de máscara da
+   grade, opacidade no limiar da percepção — se virar "granulado", está
+   forte demais. */
+.wdev-hero-noise {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  -webkit-mask-image: radial-gradient(
+    1100px 720px at 50% 0px,
+    black 0%,
+    transparent 74%
+  );
+  mask-image: radial-gradient(
+    1100px 720px at 50% 0px,
+    black 0%,
+    transparent 74%
+  );
+}
+/* Mobile: grade e ruído ainda mais discretos, mas presentes (versão
+   intencional, não "desktop cortado"). */
+@media (max-width: 640px) {
+  .wdev-page-grid {
+    --wdev-grid-line: 0.028;
+  }
+  .wdev-hero-noise {
+    opacity: 0.035;
+  }
+}
+
+/* --- CAMADA 4: cursor spotlight --------------------------------------------
+   Fonte de luz móvel: 880px, núcleo claro de alta luminância (sky-100)
+   caindo para o acento da marca — luz legível é lida por LUMINÂNCIA, não
+   só por matiz. A inércia (lerp no rAF do engine) dá o "acompanhar
+   suavemente"; a área grande + queda longa removem qualquer borda visível.
+   z-0: ilumina o ambiente ATRÁS do conteúdo. */
+.wdev-cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 880px;
+  height: 880px;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(224, 242, 254, 0.26) 0%,
+    rgba(56, 189, 248, 0.14) 30%,
+    rgba(14, 165, 233, 0.06) 55%,
+    transparent 76%
+  );
+  transform: translate3d(
+    calc(var(--gx, 50vw) - 50%),
+    calc(var(--gy, 45vh) - 50%),
+    0
+  );
+  opacity: 0;
+  transition: opacity 450ms ease;
+  will-change: transform, opacity;
+}
+.wdev-cursor-glow[data-active="true"] {
+  opacity: 1;
+}
+
+/* --- CAMADA 6: vinheta + grain ---------------------------------------------
+   Acabamento cinematográfico por cima do conteúdo (pointer-events: none):
+   cantos levemente escurecidos direcionam o olhar ao centro; o grain
+   dessaturado remove o aspecto "CSS digital perfeito". Intensidades no
+   limiar da percepção — se o grain for perceptível como granulado, está
+   forte demais. */
+.wdev-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+.wdev-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    120% 92% at 50% 42%,
+    transparent 56%,
+    rgba(0, 0, 0, 0.26) 100%
+  );
+}
+.wdev-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* --- CARDS: spotlight que segue o cursor (restyle §3.4) --------------------
+   Um único listener global (engine) delega via `closest('[data-card-light]')`
+   — zero listeners por card. As variáveis seguem a convenção do design
+   system: --mouse-x / --mouse-y (coords locais do cursor no card).
+   ::before com z-index -1 dentro de um stacking context próprio (isolation)
+   fica ENTRE o fundo do card e o conteúdo: a luz nunca velar texto.
+   ::after é a "linha de luz" no topo, surgindo só no hover (§3.7). */
+[data-card-light] {
+  position: relative;
+  isolation: isolate;
+}
+[data-card-light]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(56, 189, 248, 0.1),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+[data-card-light]:hover::before {
+  opacity: 1;
+}
+[data-card-light]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 1px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(56, 189, 248, 0.55),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+[data-card-light]:hover::after {
+  opacity: 1;
+}
+/* Hover refinado: a borda acende para o acento (§3.7). A elevação continua
+   vinda das utilities motion-safe:hover:-translate-y-* do markup (propriedade
+   `translate` do Tailwind v4, compõe com qualquer transform). */
+@media (hover: hover) {
+  [data-card-light]:hover {
+    border-color: rgba(56, 189, 248, 0.35);
+  }
+}
+
+/* --- SEÇÕES: bandas de luminância em vez de divisórias duras ---------------
+   Substitui bordas y + faixas cinza: a página vira uma composição contínua,
+   com variação suave de luminância no lugar de linhas. */
+.wdev-band {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.022) 12%,
+    rgba(255, 255, 255, 0.022) 88%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+/* --- BOTÕES PRIMÁRIOS: profundidade (restyle §3.6) -------------------------
+   Gradiente vertical (sky-400 → sky-500 → sky-600), brilho interno (inset
+   highlight) e glow externo contido já no estado de repouso; no hover,
+   translateY(-2px) + intensificação do glow. Compatível com o active:scale
+   do shadcn (v4 usa a propriedade `scale`, independente de transform). */
+.wdev-cta {
+  background-image: linear-gradient(
+    180deg,
+    #38bdf8 0%,
+    #0ea5e9 58%,
+    #0284c7 100%
+  );
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+    0 10px 30px -12px rgba(14, 165, 233, 0.45);
+  transition:
+    box-shadow 300ms ease,
+    transform 300ms ease,
+    background-color 300ms ease,
+    color 300ms ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wdev-cta:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+      0 18px 44px -12px rgba(14, 165, 233, 0.5),
+      0 4px 14px -4px rgba(14, 165, 233, 0.3);
+  }
+}
+
+/* --- Plano destaque: borda em gradiente (mask-composite) -------------------
+   Restyle §3.9: o plano "Mais escolhido" recebe um anel de gradiente
+   sky→indigo desenhado com a técnica de mask-composite (herda o raio),
+   glow suave (shadow utilities no markup) e escala 1.03 em desktop
+   (aplicada via utility lg: no markup — desligada abaixo de 1024px).
+   O ::after fica livre porque o card destaque NÃO usa [data-card-light]. */
+.wdev-plan-featured::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    150deg,
+    rgba(56, 189, 248, 0.65) 0%,
+    rgba(99, 102, 241, 0.55) 48%,
+    rgba(56, 189, 248, 0.16) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* --- Texto em gradiente (restyle §3.3) -------------------------------------
+   Palavras de destaque dos títulos: gradiente azul/cyan com
+   background-clip: text + brilho suave via drop-shadow. Fallback sólido
+   para navegadores sem suporte a clip de texto. */
+.wdev-text-gradient {
+  color: #38bdf8;
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .wdev-text-gradient {
+    background-image: linear-gradient(
+      100deg,
+      #0ea5e9 0%,
+      #38bdf8 55%,
+      #22d3ee 105%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 26px rgba(56, 189, 248, 0.2));
+  }
+}
+
+/* --- Scroll reveal (restyle §3.8) ------------------------------------------
+   O componente Reveal marca o wrapper com .wdev-reveal e escreve o atraso
+   escalonado na variável --delay; o estado oculto (opacity + translateY)
+   é inline e some quando o IntersectionObserver confirma a entrada. */
+.wdev-reveal {
+  transition:
+    opacity 0.6s cubic-bezier(0.21, 0.47, 0.32, 0.98),
+    transform 0.6s cubic-bezier(0.21, 0.47, 0.32, 0.98);
+  transition-delay: var(--delay, 0s);
+}
+
+/* --- EFEITO: borda de luz percorrendo o card (hover) -----------------------
+   O beam complementa o card em destaque — não compete com o spotlight, o
+   conteúdo ou os CTAs. Pico contido e volta lenta: presença elegante, lida
+   como "reflexo", não como neon. */
+@property --wdev-beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.wdev-border-beam {
+  position: relative;
+}
+.wdev-border-beam::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--wdev-beam-angle),
+    transparent 0deg,
+    transparent 292deg,
+    rgba(56, 189, 248, 0.38) 332deg,
+    rgba(224, 242, 254, 0.62) 350deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+/* Loop contínuo apenas durante o hover; entrada/saída suaves pela
+   transition de opacity. Nunca com movimento reduzido. */
+@media (prefers-reduced-motion: no-preference) {
+  .wdev-border-beam:hover::before {
+    opacity: 1;
+    animation: wdev-border-beam 6.4s linear infinite;
+  }
+}
+@keyframes wdev-border-beam {
+  0% {
+    --wdev-beam-angle: 0deg;
+  }
+  100% {
+    --wdev-beam-angle: 360deg;
+  }
+}
+
+/* --- EFEITO: parallax interno de mockups -----------------------------------
+   O contêiner recebe --px/--py (-1..1) via rAF; o conteúdo interno desloca
+   alguns px (definido por uso, ex.: <ParallaxFrame x={9} y={7}>).
+   Sempre dentro de um wrapper overflow-hidden. */
+.wdev-parallax-inner {
+  transform: translate3d(
+    calc(var(--px, 0) * var(--parallax-x, 4px)),
+    calc(var(--py, 0) * var(--parallax-y, 3px)),
+    0
+  );
+  transition: transform 260ms ease-out;
+  will-change: transform;
+}
+
+/* --- EFEITO: hero vivo ------------------------------------------------------ */
+/* Flutuação quase imperceptível do mockup. */
+@keyframes wdev-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* --- EFEITO: grade "viva" ----------------------------------------------------
+   Respiração lenta e mínima (0.78↔1 sobre um traço a 0.035) — vida
+   ambiente, nunca um pulso óbvio. */
+@keyframes wdev-grid-breathe {
+  0%,
+  100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Ponto "ao vivo" na barra do mockup. */
+@keyframes wdev-dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.35);
+  }
+  50% {
+    opacity: 0.65;
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wdev-float {
+    animation: wdev-float 9s ease-in-out infinite;
+  }
+  .wdev-grid-breathe {
+    animation: wdev-grid-breathe 13s ease-in-out infinite;
+  }
+  .wdev-dot-pulse {
+    animation: wdev-dot-pulse 3.2s ease-in-out infinite;
+  }
+}
+
+/* Entrada do hero em CSS puro — não depende de JavaScript/hidratação.
+   `both` aplica o estado inicial (opacity 0) durante o delay e mantém
+   o final após a animação. Sem suporte a animação, o conteúdo fica visível.
+   translateY pequeno (16px) — elementos surgem, não "voam". */
+@keyframes wdev-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wdev-fade-up {
+  animation: wdev-fade-up 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wdev-fade-up {
+    animation: none;
+  }
+  .wdev-reveal {
+    transition: none;
+  }
+  /* Movimento desligado: aurora estática, parallax/spotlight/beam fora,
+     interface 100% funcional. A luz ambiente, a grade, o ruído, a vinheta
+     e o grain são ESTÁTICOS e permanecem. O engine JS também para de
+     escrever --mx/--my, congelando qualquer deslocamento. */
+  .wdev-aurora-orb {
+    animation: none;
+  }
+  .wdev-parallax-inner {
+    transform: none !important;
+    transition: none !important;
+  }
+  .wdev-ambient-light {
+    transform: none !important;
+  }
+  .wdev-cursor-glow {
+    display: none;
+  }
+  .wdev-border-beam::before {
+    display: none;
+  }
+  .wdev-cta:hover {
+    transform: none;
+  }
+  [data-card-light]:hover::after {
+    opacity: 0;
+  }
+}
+
+/* Redução global de movimento: qualquer animação/transição remanescente
+   (incluindo spinners decorativos e bounce) passa a ser instantânea. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   DETALHES FINOS (Task 15) — acabamento dentro do design system sky/cyan
+   ========================================================================== */
+
+/* Seleção de texto: acento da marca em toda a página (inclusive fora dos
+   wrappers de página, ex.: header/footer). Contraste mantido. */
+::selection {
+  background: rgba(56, 189, 248, 0.28);
+  color: #f8fafc;
+}
+
+/* Scrollbar na paleta do tema — Chrome/Safari (webkit) e Firefox.
+   Fina, discreta, thumb acende no hover; trilho transparente sobre a grade. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.45);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Âncoras internas (#problema, #orcamento) param ANTES do header fixo,
+   nunca escondidas atrás do vidro. */
+[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Alvo do skip link: <main> recebe foco programático sem contorno
+   (o anúncio de "saltou para o conteúdo" é visual/cinemático do próprio link). */
+main[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* --- Navegação: micro-interação de sublinhado ------------------------------
+   Sublinhado gradiente que cresce da esquerda no hover e fica FIXO no link
+   da página atual (data-active escrito pelo Header via usePathname). */
+.wdev-nav-link {
+  position: relative;
+}
+.wdev-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.3125rem;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #38bdf8, #22d3ee);
+  opacity: 0.85;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 250ms ease;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .wdev-nav-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+.wdev-nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* --- Botão voltar ao topo: estado de visibilidade ---------------------------
+   Movimento (translate/scale) só com animação permitida; com reduce,
+   some apenas por opacity (o bloco global já zera as durações). */
+.wdev-back-top {
+  opacity: 0;
+  transform: translateY(10px) scale(0.92);
+  pointer-events: none;
+  transition:
+    opacity 260ms ease,
+    transform 260ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+.wdev-back-top[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wdev-back-top {
+    transform: none !important;
+  }
+}
+
+/* --- Entrada suave de imagens (FadeImage) -----------------------------------
+   O nó <img> marca o próprio carregamento via data-loaded (sem re-render);
+   `priority` já nasce visível — LCP nunca fica oculto esperando JS. */
+.wdev-fade-img {
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+.wdev-fade-img[data-loaded="true"] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wdev-fade-img {
+    opacity: 1;
+    transition: none;
+  }
+}
